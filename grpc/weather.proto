@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package weather;
+
+service WeatherService {
+  rpc GetTemperature (StationRequest) returns (TemperatureResponse);
+  rpc GetHumidity    (StationRequest) returns (HumidityResponse);
+  rpc GetWindSpeed   (StationRequest) returns (WindSpeedResponse);
+  rpc GetRainfall    (StationRequest) returns (RainfallResponse);
+  rpc GetPressure    (StationRequest) returns (PressureResponse);
+  rpc GetWeatherReport (StationRequest) returns (WeatherReport);
+  rpc ListStations   (Empty) returns (StationList);
+  rpc StreamWeather  (StationRequest) returns (stream WeatherReport);
+}
+
+message Empty {}
+
+message StationRequest {
+  string station_id = 1;
+}
+
+message StationList {
+  repeated string station_ids = 1;
+}
+
+message TemperatureResponse {
+  string station_id = 1;
+  double temperature = 2;
+  string unit = 3;
+}
+
+message HumidityResponse {
+  string station_id = 1;
+  double humidity = 2;
+}
+
+message WindSpeedResponse {
+  string station_id = 1;
+  double wind_speed = 2;
+}
+
+message RainfallResponse {
+  string station_id = 1;
+  double rainfall = 2;
+}
+
+message PressureResponse {
+  string station_id = 1;
+  double pressure = 2;
+}
+
+message WeatherReport {
+  string station_id  = 1;
+  string name        = 2;
+  double temperature = 3;
+  double humidity    = 4;
+  double wind_speed  = 5;
+  double rainfall    = 6;
+  double pressure    = 7;
+  string timestamp   = 8;
+}
